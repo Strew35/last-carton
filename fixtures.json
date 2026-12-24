@@ -1,0 +1,33 @@
+{
+  "split": {
+    "line": "SO-48/01", "ordered": 48, "current": 12, "through": 5, "erp": "CLOSED",
+    "packs": { "A": [10,12], "B": [12], "C": [10,12] },
+    "events": [
+      {"seq":1, "id":"pick01", "pack":"A", "ship":3},
+      {"seq":2, "id":"pick02", "pack":"C", "ship":1},
+      {"seq":3, "id":"void02", "of":"pick02", "undo":1},
+      {"seq":4, "id":"adjust01", "of":"pick01", "undo":1},
+      {"seq":5, "id":"backorder03", "pack":"B", "ship":2}
+    ]
+  },
+  "late": {
+    "line":"SO-30/01", "ordered":30, "current":12, "through":4, "erp":"CLOSED",
+    "packs":{"OLD":[10]},
+    "events":[
+      {"seq":1,"id":"first","pack":"OLD","ship":2},
+      {"seq":4,"id":"cancel","of":"loose1","undo":4},
+      {"seq":2,"id":"loose1","pack":"EA","ship":4},
+      {"seq":3,"id":"loose2","pack":"EA","ship":6},
+      {"seq":4,"id":"cancel","of":"loose1","undo":4}
+    ]
+  },
+  "adaptive": {
+    "line":"SO-43/01", "ordered":43, "current":12, "through":3, "erp":"OPEN",
+    "packs":{"A":[10,11],"B":[10,12],"C":[10,12]},
+    "events":[
+      {"seq":1,"id":"one","pack":"A","ship":1},
+      {"seq":2,"id":"two","pack":"B","ship":1},
+      {"seq":3,"id":"three","pack":"C","ship":2}
+    ]
+  }
+}

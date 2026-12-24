@@ -1,0 +1,407 @@
+{
+  "split": {
+    "evidence": [
+      {
+        "id": "batch",
+        "objectId": "sha256-74915bb0451bd00deadcc7e18066c6d5cb651491150934898e5d60d27c39b2ec",
+        "bundleSha256": "sha256-51ed0e002c3c54672dd8c7e264f73285948421c078dd2266559f8083c271dd2b"
+      },
+      {
+        "id": "label",
+        "objectId": "sha256-9beca145503ec19d54a60d2f9a5b57340ef9edbad72787d334c1c25b6e57327a",
+        "bundleSha256": "sha256-9c11ccee0817bc72d4df453f383a4e0f44974055018573aa1867f83033fed2b7"
+      },
+      {
+        "id": "undo",
+        "objectId": "sha256-a739866d167be5c70d79d94a1b726516b36d106084093236a991acc8bd38addd",
+        "bundleSha256": "sha256-39fc6a4a30e9b0ea35aabde3284470e5c7772e3d8d050877eac492809587211a"
+      },
+      {
+        "id": "close",
+        "objectId": "sha256-dc1d3d8564c71aaf0f5bf9a91d4c8e5c37a881bf73ce7301ce1bc010e074c25d",
+        "bundleSha256": "sha256-fd7af7d853e5ac14dba728520cf33986a859e60ca1e4d0a33d2f972f99544591"
+      },
+      {
+        "id": "split",
+        "objectId": "sha256-8ace16f914415379e91d1df631793c3c708e2fe13b3be9b9d81650b93bcce2c6",
+        "bundleSha256": "sha256-cdaa15caa63c94b69010a76364f297ab77fa47b30807a812b660e8f71112de22"
+      }
+    ],
+    "result": {
+      "line": "SO-48/01",
+      "verdict": "HOLD",
+      "next": "A",
+      "delivered": [
+        44,
+        48
+      ],
+      "remaining": [
+        0,
+        4
+      ],
+      "worlds": 4,
+      "coefficients": {
+        "A": 2,
+        "C": 0,
+        "B": 2
+      },
+      "repriced": 48,
+      "closedAtRisk": true,
+      "retries": 0,
+      "plan": {
+        "label": "A",
+        "depth": 1,
+        "work": 4,
+        "branches": {
+          "10": {
+            "depth": 0,
+            "work": 0,
+            "status": "OPEN"
+          },
+          "12": {
+            "depth": 0,
+            "work": 0,
+            "status": "FILLED"
+          }
+        }
+      },
+      "witness": [
+        {
+          "labels": {
+            "A": 10,
+            "C": 10,
+            "B": 12
+          },
+          "total": 44,
+          "index": 0,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 12,
+            "C": 10,
+            "B": 12
+          },
+          "total": 48,
+          "index": 2,
+          "status": "FILLED"
+        }
+      ],
+      "histories": [
+        {
+          "labels": {
+            "A": 10,
+            "C": 10,
+            "B": 12
+          },
+          "total": 44,
+          "index": 0,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 10,
+            "C": 12,
+            "B": 12
+          },
+          "total": 44,
+          "index": 1,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 12,
+            "C": 10,
+            "B": 12
+          },
+          "total": 48,
+          "index": 2,
+          "status": "FILLED"
+        },
+        {
+          "labels": {
+            "A": 12,
+            "C": 12,
+            "B": 12
+          },
+          "total": 48,
+          "index": 3,
+          "status": "FILLED"
+        }
+      ]
+    }
+  },
+  "late": {
+    "evidence": [
+      {
+        "id": "batch",
+        "objectId": "sha256-74915bb0451bd00deadcc7e18066c6d5cb651491150934898e5d60d27c39b2ec",
+        "bundleSha256": "sha256-51ed0e002c3c54672dd8c7e264f73285948421c078dd2266559f8083c271dd2b"
+      },
+      {
+        "id": "label",
+        "objectId": "sha256-9beca145503ec19d54a60d2f9a5b57340ef9edbad72787d334c1c25b6e57327a",
+        "bundleSha256": "sha256-9c11ccee0817bc72d4df453f383a4e0f44974055018573aa1867f83033fed2b7"
+      },
+      {
+        "id": "undo",
+        "objectId": "sha256-a739866d167be5c70d79d94a1b726516b36d106084093236a991acc8bd38addd",
+        "bundleSha256": "sha256-39fc6a4a30e9b0ea35aabde3284470e5c7772e3d8d050877eac492809587211a"
+      },
+      {
+        "id": "close",
+        "objectId": "sha256-dc1d3d8564c71aaf0f5bf9a91d4c8e5c37a881bf73ce7301ce1bc010e074c25d",
+        "bundleSha256": "sha256-fd7af7d853e5ac14dba728520cf33986a859e60ca1e4d0a33d2f972f99544591"
+      },
+      {
+        "id": "late",
+        "objectId": "sha256-42673b4017e64314de43b0fca547ad68c4e11c93376d33ec528d5f91a675b163",
+        "bundleSha256": "sha256-1f98f806fdf04525ebd9b7880d1e5705370e89a6fcc0978545299ccad7d261c3"
+      }
+    ],
+    "result": {
+      "line": "SO-30/01",
+      "verdict": "OPEN",
+      "next": null,
+      "delivered": [
+        26
+      ],
+      "remaining": [
+        4
+      ],
+      "worlds": 1,
+      "coefficients": {
+        "OLD": 2,
+        "EA": 6
+      },
+      "repriced": 30,
+      "closedAtRisk": true,
+      "retries": 1,
+      "plan": {
+        "depth": 0,
+        "work": 0,
+        "status": "OPEN"
+      },
+      "witness": [],
+      "histories": [
+        {
+          "labels": {
+            "OLD": 10,
+            "EA": 1
+          },
+          "total": 26,
+          "index": 0,
+          "status": "OPEN"
+        }
+      ]
+    }
+  },
+  "adaptive": {
+    "evidence": [
+      {
+        "id": "batch",
+        "objectId": "sha256-74915bb0451bd00deadcc7e18066c6d5cb651491150934898e5d60d27c39b2ec",
+        "bundleSha256": "sha256-51ed0e002c3c54672dd8c7e264f73285948421c078dd2266559f8083c271dd2b"
+      },
+      {
+        "id": "label",
+        "objectId": "sha256-9beca145503ec19d54a60d2f9a5b57340ef9edbad72787d334c1c25b6e57327a",
+        "bundleSha256": "sha256-9c11ccee0817bc72d4df453f383a4e0f44974055018573aa1867f83033fed2b7"
+      },
+      {
+        "id": "undo",
+        "objectId": "sha256-a739866d167be5c70d79d94a1b726516b36d106084093236a991acc8bd38addd",
+        "bundleSha256": "sha256-39fc6a4a30e9b0ea35aabde3284470e5c7772e3d8d050877eac492809587211a"
+      },
+      {
+        "id": "close",
+        "objectId": "sha256-dc1d3d8564c71aaf0f5bf9a91d4c8e5c37a881bf73ce7301ce1bc010e074c25d",
+        "bundleSha256": "sha256-fd7af7d853e5ac14dba728520cf33986a859e60ca1e4d0a33d2f972f99544591"
+      },
+      {
+        "id": "adaptive",
+        "objectId": "sha256-accf5a06296807beceacc55aa728943899298eedc1f094221ab4c5e3b9617290",
+        "bundleSha256": "sha256-632342c0a56f99ed589b4b376f179a88bdd35b09fac5689ad5d5feb44a97c7d9"
+      }
+    ],
+    "result": {
+      "line": "SO-43/01",
+      "verdict": "HOLD",
+      "next": "C",
+      "delivered": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "remaining": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "worlds": 8,
+      "coefficients": {
+        "A": 1,
+        "B": 1,
+        "C": 2
+      },
+      "repriced": 48,
+      "closedAtRisk": false,
+      "retries": 0,
+      "plan": {
+        "label": "C",
+        "depth": 3,
+        "work": 14,
+        "branches": {
+          "10": {
+            "label": "A",
+            "depth": 2,
+            "work": 6,
+            "branches": {
+              "10": {
+                "depth": 0,
+                "work": 0,
+                "status": "OPEN"
+              },
+              "11": {
+                "label": "B",
+                "depth": 1,
+                "work": 2,
+                "branches": {
+                  "10": {
+                    "depth": 0,
+                    "work": 0,
+                    "status": "OPEN"
+                  },
+                  "12": {
+                    "depth": 0,
+                    "work": 0,
+                    "status": "FILLED"
+                  }
+                }
+              }
+            }
+          },
+          "12": {
+            "depth": 0,
+            "work": 0,
+            "status": "OVER"
+          }
+        }
+      },
+      "witness": [
+        {
+          "labels": {
+            "A": 10,
+            "B": 10,
+            "C": 10
+          },
+          "total": 40,
+          "index": 0,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 10,
+            "B": 10,
+            "C": 12
+          },
+          "total": 44,
+          "index": 1,
+          "status": "OVER"
+        }
+      ],
+      "histories": [
+        {
+          "labels": {
+            "A": 10,
+            "B": 10,
+            "C": 10
+          },
+          "total": 40,
+          "index": 0,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 10,
+            "B": 10,
+            "C": 12
+          },
+          "total": 44,
+          "index": 1,
+          "status": "OVER"
+        },
+        {
+          "labels": {
+            "A": 10,
+            "B": 12,
+            "C": 10
+          },
+          "total": 42,
+          "index": 2,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 10,
+            "B": 12,
+            "C": 12
+          },
+          "total": 46,
+          "index": 3,
+          "status": "OVER"
+        },
+        {
+          "labels": {
+            "A": 11,
+            "B": 10,
+            "C": 10
+          },
+          "total": 41,
+          "index": 4,
+          "status": "OPEN"
+        },
+        {
+          "labels": {
+            "A": 11,
+            "B": 10,
+            "C": 12
+          },
+          "total": 45,
+          "index": 5,
+          "status": "OVER"
+        },
+        {
+          "labels": {
+            "A": 11,
+            "B": 12,
+            "C": 10
+          },
+          "total": 43,
+          "index": 6,
+          "status": "FILLED"
+        },
+        {
+          "labels": {
+            "A": 11,
+            "B": 12,
+            "C": 12
+          },
+          "total": 47,
+          "index": 7,
+          "status": "OVER"
+        }
+      ]
+    }
+  }
+}

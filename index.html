@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Last Carton · Shipment review</title>
+  <style>
+    :root {
+      --navy: #102e39;
+      --teal: #09645f;
+      --muted: #51696c;
+      --paper: #f6f5ef;
+      --white: #fffefa;
+      --rule: #d6dcd6;
+      --mono: "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --sans: "Segoe UI",system-ui,-apple-system,sans-serif;
+    }
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.3rem }
+    body { margin: 0; background: var(--paper); color: var(--navy); font: 15px/1.5 var(--sans); font-variant-numeric: tabular-nums }
+    a { color: var(--teal); text-underline-offset: .22em }
+    button, input { font: inherit; color: inherit }
+    button, label { -webkit-tap-highlight-color: transparent }
+    button { cursor: pointer; background: none; border: 0; padding: 0 }
+    button:disabled { cursor: default; opacity: .55 }
+    :focus-visible, input:focus-visible + span { outline: 3px solid #107e95; outline-offset: 4px }
+    h1,h2,h3,p,figure,dl,dd,fieldset { margin: 0 }
+    h1,h2,h3 { line-height: 1.18; letter-spacing: -.028em }
+    .wrap { width: min(1160px, 92%); margin-inline: auto }
+    .row { display: flex; align-items: center; gap: 10px }
+    .apart { justify-content: space-between }
+    .icon { display: block; width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+    .kicker { font: 600 11px/1.3 var(--mono); letter-spacing: .085em; text-transform: uppercase }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+    header { background: var(--navy); color: #fffdf2 }
+    header .wrap { min-height: 66px; gap: 16px }
+    .brand { gap: 11px; font: 600 25px/1 Georgia,serif; letter-spacing: -.046em }
+    .mark { width: 39px; height: 39px }
+    .section { color: #c0d3d4; font-size: 14px; margin-left: 10px; padding-left: 20px; border-left: 1px solid #476067 }
+    header .meta { gap: 24px }
+    header .meta > span { gap: 7px; color: #d4e0df; font-size: 13px }
+    header a { font-size: 14px; color: #fffefa; text-decoration: none; gap: 6px !important }
+    header a:hover { text-decoration: underline }
+    header a:focus-visible { outline-color: #ffbd4c }
+    .context { padding: clamp(20px,3.6vh,38px) 0 21px; flex-wrap: wrap }
+    .context h1 { font: 400 clamp(31px,3vw,42px)/1.08 Georgia,serif; letter-spacing: -.045em }
+    .context p { font-size: 15px; color: var(--muted) }
+    .context strong { color: var(--navy); font-weight: 650 }
+    .panel { background: var(--white); border: 1px solid var(--rule); border-radius: 15px; overflow: hidden; box-shadow: 0 2px 3px #1c353904 }
+    .decision { display: grid; grid-template-columns: 1.12fr 1fr; --signal: #ad6500; --ink: #854700; --tint: #ffedc6 }
+    .decision[data-verdict="OPEN"] { --signal: #b84a1b; --ink: #943c17; --tint: #ffe7d4 }
+    .decision[data-verdict="FILLED"] { --signal: var(--teal); --ink: #07534e; --tint: #cfede4 }
+    .summary { display: flex; flex-direction: column; padding: clamp(22px,2.65vw,35px) }
+    .summary .status { gap: 12px }
+    .badge { background: var(--tint); color: var(--ink); font-size: 12px; padding: 6px 11px; border-radius: 6px; gap: 7px }
+    .badge::before { content: ""; width: 7px; height: 7px; background: var(--signal); border-radius: 50% }
+    #worlds { font-size: 13px; color: var(--muted) }
+    .summary h2 { margin-top: 16px; font-weight: 650; font-size: clamp(26px,2.5vw,34px); line-height: 1.14 }
+    .summary p { color: var(--muted); margin: 9px 0 21px; max-width: 51ch; min-height: 3em }
+    .numbers { display: grid; grid-template-columns: 1.05fr 1fr; margin-top: auto; border-top: 1px solid var(--rule); padding-top: 17px }
+    .numbers dt { color: var(--muted) }
+    .numbers dd { font-weight: 570; color: var(--navy); font-size: clamp(28px,2.55vw,37px); letter-spacing: -.04em; line-height: 1.1; margin-top: 6px }
+    .numbers dd span { color: var(--muted); font: 400 .56em var(--sans); letter-spacing: 0; margin-inline: .08em }
+    .numbers > div + div { border-left: 1px solid var(--rule); padding-left: clamp(18px,3vw,42px) }
+    .numbers > div + div dd { color: var(--ink) }
+    .illustration {
+      background-color: #edf2eb;
+      background-image: radial-gradient(#67867928 .85px,transparent 1px);
+      background-size: 14px 14px;
+      padding: 18px 22px 21px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--rule)
+    }
+    .illustration > svg { width: 100%; height: auto; display: block; max-height: 185px; overflow: visible }
+    .illustration figcaption { text-align: center; color: var(--muted); padding-block: 4px 6px }
+    .cartons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); text-align: center; padding-top: 4px }
+    .cartons strong { display: block; letter-spacing: -.025em; font-size: 19px; font-weight: 650 }
+    .cartons span { font-size: 13px; color: var(--muted); display: block }
+    .cartons > div:first-child strong { color: var(--ink) }
+    .cartons > div:last-child strong { color: var(--muted) }
+    .cartons > div + div { border-left: 1px solid #cdd9d2 }
+    .work { display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px; margin-top: 20px }
+    .work .panel { padding: 23px clamp(20px,2.1vw,29px) 21px }
+    .work h2,.evidence h2 { font-size: 20px; font-weight: 650 }
+    .work p { font-size: 14px; color: var(--muted) }
+    #reset { gap: 6px; font-size: 14px; font-weight: 600; color: var(--teal); padding: 6px 2px; margin-block: -6px }
+    #reset:not(:disabled):hover { text-decoration: underline }
+    .intro { margin: 8px 0 17px }
+    .labels { display: flex; flex-direction: column }
+    .entry { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 15px; border-top: 1px solid var(--rule) }
+    .letter { width: 36px; height: 40px; display: grid; place-items: center; background: #e8f1ec; color: var(--teal); border: 1px solid #cfdfd9; border-radius: 6px; font: 600 19px/1 var(--mono) }
+    .entry[data-next="true"] .letter { background: #ffedc6; border-color: #ecc47a; color: #7b4507 }
+    .entry .row strong { font-weight: 620; font-size: 15px }
+    .entry small { font-size: 13px; color: var(--muted); display: block }
+    .choices { padding: 3px; display: grid; grid-template-columns: 1.75fr 1fr 1fr; gap: 3px; border: 1px solid #d3dbd5; border-radius: 9px; background: #f0f2ee; min-width: 222px; position: relative }
+    .choices label { cursor: pointer; text-align: center }
+    .choices span { display: block; font-size: 14px; font-weight: 550; line-height: 36px; border-radius: 6px; padding: 0 8px }
+    .choices input:checked + span { color: #fff; background: var(--teal); box-shadow: 0 1px 2px #1a3a3533 }
+    .choices label:hover input:not(:checked) + span { background: #dee8df }
+    .choices input:focus-visible + span { outline-offset: 1px }
+    .note { display: flex; align-items: center; gap: 9px; font-size: 13px !important; padding-top: 8px; margin-top: auto }
+    .note svg { color: var(--teal) }
+    .ledger h2 { margin-bottom: 13px }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px }
+    th,td { padding: 6px 0 }
+    th { color: var(--muted); font-weight: 500; font-size: 12px }
+    th:last-child,td:last-child { text-align: right }
+    td:first-child { color: var(--muted); font: 12px/1 var(--mono); width: 14% }
+    td:nth-child(2) { font: 600 14px/1 var(--mono); width: 21% }
+    tbody tr { border-top: 1px solid #e4e6df }
+    tbody td:last-child { font: 600 15px/1 var(--mono); color: var(--teal) }
+    .undo td:last-child,.undo td:nth-child(3) { color: var(--muted) }
+    tfoot tr { border-top: 1px solid #bccbc4 }
+    tfoot th,tfoot td { padding: 11px 0 0; font-size: 14px; font-weight: 650; color: var(--navy) }
+    tfoot td:last-child { font-family: var(--mono); font-size: 16px }
+    .evidence { margin-top: 28px; padding-top: 24px; border-top: 1px solid #c8d2cb }
+    .evidence h2 { font-size: 18px }
+    #rules { margin: 14px 0 22px; list-style: none; padding: 0; display: flex; gap: 10px 24px; flex-wrap: wrap; font-size: 14px }
+    #rules a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 560 }
+    #rules a:hover { text-decoration: underline }
+    #rules a::after { content: "↗" }
+    .pins { display: grid; gap: 6px; color: var(--muted) }
+    .pins div { display: grid; grid-template-columns: 116px 1fr; gap: 12px; align-items: baseline }
+    .pins dt { font-size: 12px; font-weight: 600 }
+    .pins dd { font: 12px/1.5 var(--mono); overflow-wrap: anywhere }
+    footer { padding: 20px 0 32px; font-size: 13px; color: var(--muted) }
+    @media (max-width: 985px) {
+      .wrap { width: 94% }
+      .illustration { padding-inline: 10px }
+      .work { gap: 14px }
+      .choices { min-width: 192px }
+      .work .panel { padding-inline: 16px }
+      .context p { font-size: 14px }
+    }
+    @media (max-width: 850px) {
+      .wrap { width: min(92%,650px) }
+      .decision,.work { grid-template-columns: 1fr }
+      .context { display: block; padding-bottom: 16px }
+      .context p { margin-top: 8px }
+      .illustration { border-left: none; border-top: 1px solid var(--rule); padding: 14px max(4%,calc((100% - 430px)/2)) 17px }
+      .work { margin-top: 14px }
+      .work .panel { padding: 20px 22px }
+      .summary p { min-height: 0; margin-bottom: 16px; max-width: none }
+      .choices { min-width: 220px }
+      .section { display: none }
+      .summary h2 { margin-top: 12px }
+      .illustration figcaption { padding: 0 }
+    }
+    @media (max-width: 540px) {
+      body { font-size: 14px }
+      .wrap { width: calc(100% - 28px) }
+      header .wrap { min-height: 58px }
+      .mark { width: 32px; height: 32px }
+      .brand { font-size: 21px; gap: 7px }
+      .meta a { display: none }
+      header .meta > span { font-size: 11px; gap: 4px }
+      .meta svg { width: 14px }
+      .summary,.work .panel { padding: 18px }
+      .summary h2 { font-size: 24px }
+      .context { padding-top: 19px }
+      .context h1 { font-size: 29px }
+      .numbers { padding-top: 14px }
+      .kicker { font-size: 10px }
+      .numbers dd { font-size: 27px }
+      .cartons strong { font-size: 16px }
+      .cartons span { font-size: 12px }
+      .entry { gap: 8px; padding-block: 12px }
+      .choices { width: 100% }
+      .letter { height: 32px; width: 32px; font-size: 16px }
+      .entry small { display: inline; margin-left: 7px }
+      .work h2 { font-size: 18px }
+      .note { align-items: flex-start }
+      .note svg { margin-top: 1px }
+      .pins div { display: block }
+      .pins dt { margin-bottom: 4px }
+      .pins { gap: 12px }
+      .pins dd { font-size: 11px }
+      #rules { display: grid }
+    }
+    @media (max-width: 355px) {
+      .meta svg { display: none }
+      .brand { font-size: 19px }
+      header .meta > span { max-width: 76px; text-align: right }
+      .entry small { display: block; margin-left: 0 }
+      .cartons span { font-size: 11px }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row apart">
+      <div class="row">
+        <div class="brand row">
+          <svg aria-hidden="true" class="mark" viewBox="0 0 42 42" fill="none" stroke="#102e39" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m4 12 17-8 17 8v18l-17 8-17-8z" fill="#f6b943"/>
+            <path d="m4 12 17 8 17-8-17-8z" fill="#ffe6a3"/>
+            <path d="m21 20 17-8v18l-17 8z" fill="#eca02d"/>
+            <path d="m10 9 17 8v6l5-2v-6L15 7z" fill="#fff8df"/>
+            <path d="m8 27 7 3"/>
+          </svg>
+          Last Carton
+        </div>
+        <span class="section">Shipment review</span>
+      </div>
+      <div class="meta row">
+        <span class="row">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          Synthetic data · Read-only
+        </span>
+        <a class="row" href="#evidence">Evidence<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="context row apart">
+      <h1>Order for 48 units</h1>
+      <p><strong>The ERP marked it filled.</strong> It counted 4 cartons at today’s 12 units each.</p>
+    </div>
+    <section class="panel decision" data-verdict="HOLD" aria-labelledby="action">
+      <div class="summary" aria-live="polite" aria-atomic="true">
+        <div class="status row"><span id="status" class="badge row kicker"></span><span id="worlds"></span></div>
+        <h2 id="action"></h2>
+        <p id="reason"></p>
+        <dl class="numbers">
+          <div><dt class="kicker">Units shipped</dt><dd id="delivered"></dd></div>
+          <div><dt class="kicker">Units still due</dt><dd id="remaining"></dd></div>
+        </dl>
+      </div>
+      <figure class="illustration">
+        <figcaption class="kicker">Cartons after reversals</figcaption>
+        <svg viewBox="0 0 480 173" aria-hidden="true" stroke="#173d40" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <g id="opened">
+              <path d="m19 64 61-24 61 24-61 26z" fill="#bc8433"/>
+              <path d="m80 40 61 24-61 26z" fill="#a06928"/>
+              <path d="M19 64v60l61 28V90z" fill="#ffe2a3"/>
+              <path d="M80 152l61-28V64L80 90z" fill="#efb54f"/>
+              <path d="m19 64 61-24-18-22L2 43Z" fill="#f5c268"/>
+              <path d="m80 40 61 24 17-22-61-24Z" fill="#ffdf9d"/>
+              <path d="M19 64 3 84l59 27 18-21Z" fill="#ffda84"/>
+              <path d="m80 90 18 21 59-27-16-20Z" fill="#f5c268"/>
+              <path d="m28 106 19 8m-19-2 12 5m79 8 12-5m-12-2 12-5" stroke-width="1.4"/>
+            </g>
+            <g id="barcode" stroke="currentColor" stroke-linecap="butt">
+              <path d="M0 0v12m4-12v12m3-12v12m8-12v12m6-12v12" stroke-width="1.2"/>
+              <path d="M11 0v12m7-12v12" stroke-width="2.6"/>
+            </g>
+          </defs>
+          <g fill="#143937" fill-opacity=".09" stroke="none">
+            <path d="m13 129 66-30 70 29-65 32z"/>
+            <path d="m174 129 66-30 70 29-65 32z"/>
+          </g>
+          <use href="#opened"/>
+          <g transform="translate(80 49) rotate(-6)">
+            <rect x="-22" y="-26" width="44" height="52" rx="5" fill="#fffcf3"/>
+            <path d="M-8-18H8" stroke-width="3.5" stroke="#dbad59"/>
+            <text id="aTag" x="0" y="14" font-family="system-ui, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#163941" stroke="none">?</text>
+          </g>
+          <path d="m185 61 55-24 55 24-55 25Z" fill="#bdded0"/>
+          <path d="m185 61 55 25v66l-55-26Z" fill="#78b5a6"/>
+          <path d="m240 86 55-25v65l-55 26Z" fill="#34867e"/>
+          <path d="m207 52 55 24v22l5-6 6 1V71l-55-24z" fill="#f2e4ba"/>
+          <path d="m188 66 49 22m6 0 13-6m20-9 16-7" stroke-width="1.2" opacity=".5"/>
+          <g transform="matrix(1 .46 0 1 194 82)">
+            <rect width="35" height="37" rx="2" fill="#fffdf5" stroke-width="1.3"/>
+            <text x="17" y="18" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#163941" stroke="none">12</text>
+            <use href="#barcode" transform="translate(7 22) scale(1 .78)" color="#204445"/>
+          </g>
+          <path d="m273 125 13-6m-10 0v-9m-3 5 3-5 3 2m4 4v-9m-3 5 3-5 3 2" stroke="#e6f3e9" stroke-width="1.5"/>
+          <g transform="translate(320 0)" stroke="#6f8581" stroke-dasharray="4 5" stroke-width="1.65" fill="#edf2eb">
+            <path d="m24 65 56-24 56 24v61l-56 26-56-26z"/>
+            <path d="m24 65 56 25 56-25M80 90v62" fill="none"/>
+            <path d="m24 65 56-24-15-18L9 46Zm56-24 56 24 15-19-56-23ZM24 65 9 84l56 25 15-19Zm56 25 15 19 56-25-15-19Z"/>
+            <g stroke-dasharray="none" transform="translate(0 -2)">
+              <circle cx="80" cy="65" r="23" fill="#f7f8f4"/>
+              <path d="M68 61h15a7 7 0 0 1 0 14h-7m-2-20-6 6 6 6" stroke-width="2.6" fill="none" stroke="#486760"/>
+            </g>
+          </g>
+        </svg>
+        <div class="cartons">
+          <div><strong>A × 2</strong><span id="aUnits">20 or 24 units</span></div>
+          <div><strong>B × 2</strong><span>24 units</span></div>
+          <div><strong>C × 0</strong><span>Fully reversed</span></div>
+        </div>
+      </figure>
+    </section>
+    <div class="work">
+      <section class="panel labels" aria-labelledby="labels-heading">
+        <div class="row apart">
+          <h2 id="labels-heading">Original labels</h2>
+          <button type="button" id="reset" class="row" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.4 6M4 5v6h6"/></svg>Reset
+          </button>
+        </div>
+        <p class="intro">Try a label reading in units per carton. The record stays unchanged.</p>
+        <div class="entry" id="entryA">
+          <div class="row"><span class="letter">A</span><div><strong>Net 2 cartons</strong><small>1 of 3 reversed</small></div></div>
+          <fieldset class="choices">
+            <legend class="visually-hidden">A, units per carton</legend>
+            <label><input type="radio" name="A" value="?" class="visually-hidden" checked><span>Unknown</span></label>
+            <label><input type="radio" name="A" value="10" class="visually-hidden"><span>10</span></label>
+            <label><input type="radio" name="A" value="12" class="visually-hidden"><span>12</span></label>
+          </fieldset>
+        </div>
+        <div class="entry" id="entryC">
+          <div class="row"><span class="letter">C</span><div><strong>Net 0 cartons</strong><small>1 of 1 reversed</small></div></div>
+          <fieldset class="choices">
+            <legend class="visually-hidden">C, units per carton</legend>
+            <label><input type="radio" name="C" value="?" class="visually-hidden" checked><span>Unknown</span></label>
+            <label><input type="radio" name="C" value="10" class="visually-hidden"><span>10</span></label>
+            <label><input type="radio" name="C" value="12" class="visually-hidden"><span>12</span></label>
+          </fieldset>
+        </div>
+        <p class="note">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          B is confirmed at 12 units per carton.
+        </p>
+      </section>
+      <section class="panel ledger" aria-labelledby="history">
+        <h2 id="history">Shipment history</h2>
+        <table aria-labelledby="history">
+          <thead><tr><th scope="col">Step</th><th scope="col">Run</th><th scope="col">Movement</th><th scope="col">Cartons</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>A</td><td>Shipped</td><td>+3</td></tr>
+            <tr><td>02</td><td>C</td><td>Shipped</td><td>+1</td></tr>
+            <tr class="undo"><td>03</td><td>C</td><td>Reversed step 02</td><td>−1</td></tr>
+            <tr class="undo"><td>04</td><td>A</td><td>Reversed part of 01</td><td>−1</td></tr>
+            <tr><td>05</td><td>B</td><td>Shipped</td><td>+2</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="3">Net cartons shipped</th><td>4</td></tr></tfoot>
+        </table>
+      </section>
+    </div>
+    <section class="evidence" id="evidence" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Rule evidence</h2>
+      <ul id="rules"></ul>
+      <dl class="pins">
+        <div><dt>Pack SHA-256</dt><dd id="sha"></dd></div>
+        <div><dt>State root</dt><dd id="root"></dd></div>
+      </dl>
+    </section>
+    <footer>Knolo receipts are retrieval evidence only. They do not establish what was inside a carton.</footer>
+    <noscript>Enable JavaScript to explore the shipment scenarios.</noscript>
+  </main>
+  <script src="demo.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const byId = id => document.getElementById(id);
+      const label = name => document.querySelector('input[name="' + name + '"]:checked').value;
+      const { states, rules, pin } = window.demo;
+      const copy = {
+        HOLD: ["Check the label on A.", "Two cartons from A still count. Their original pack size decides whether the order is complete. C was fully reversed."],
+        OPEN: ["Review the four-unit shortage.", "A contributed 20 units and B contributed 24. Four units are missing, regardless of the label on C."],
+        FILLED: ["The quantities match.", "A and B each contributed 24 units. The total matches the order, regardless of the label on C."]
+      };
+      function showValues(id, values) {
+        const node = byId(id);
+        node.replaceChildren();
+        values.forEach((value, i) => {
+          if (i) {
+            const or = document.createElement("span");
+            or.textContent = " or ";
+            node.append(or);
+          }
+          node.append(String(value));
+        });
+      }
+      function render() {
+        const a = label("A");
+        const c = label("C");
+        const state = states[a + "-" + c];
+        const [action, reason] = copy[state.verdict];
+        document.querySelector(".decision").dataset.verdict = state.verdict;
+        byId("status").textContent = state.verdict;
+        byId("action").textContent = action;
+        byId("reason").textContent = reason;
+        byId("worlds").textContent = state.worlds + (state.worlds === 1 ? " possible label pairing" : " possible label pairings");
+        showValues("delivered", state.delivered);
+        showValues("remaining", state.remaining);
+        byId("aTag").textContent = a;
+        byId("aUnits").textContent = ({ "?": "20 or 24", "10": "20", "12": "24" })[a] + " units";
+        for (const line of ["A", "C"]) {
+          byId("entry" + line).dataset.next = String(state.next === line);
+        }
+        byId("reset").disabled = a === "?" && c === "?";
+      }
+      document.querySelectorAll(".choices input").forEach(input => input.addEventListener("change", render));
+      byId("reset").addEventListener("click", () => {
+        document.querySelectorAll('.choices input[value="?"]').forEach(input => { input.checked = true; });
+        render();
+        document.querySelector('.choices input[name="A"]:checked').focus({ preventScroll: true });
+      });
+      render();
+      byId("sha").textContent = pin.sha256;
+      byId("root").textContent = pin.stateRoot;
+      for (const rule of rules) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = rule.href;
+        link.textContent = rule.title;
+        link.title = rule.id;
+        item.append(link);
+        byId("rules").append(item);
+      }
+    })();
+  </script>
+</body>
+</html>
